@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumGuard QMS — Post-Quantum EVM Treasury &amp; QWAP Inspector (QMS Testnet 2 · Chain 19480)</title>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --elev:#0b1222; --border:#243452; --text:#eef4ff; --muted:#93a8cb; --cyan:#22d3ee; --green:#34d399; --violet:#a78bfa; --mono:"Cascadia Code",Consolas,monospace; --sans:"Segoe UI",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:13.5px; }
+    .wrap { max-width:1160px; margin:0 auto; padding:16px 18px 34px; }
+    .head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:14px; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid rgba(34,211,238,0.45); background:rgba(34,211,238,0.12); color:var(--cyan); }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    .kpi, .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:13px 15px; }
+    .kv { font-size:19px; font-weight:800; font-family:var(--mono); color:var(--green); margin:3px 0; }
+    .kl { font-size:11.5px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    input, select { width:100%; background:#080e1c; border:1px solid var(--border); color:#fff; border-radius:8px; padding:7px 9px; font-size:12.5px; margin-top:4px; }
+    .btn { background:linear-gradient(135deg,#06b6d4,#8b5cf6); color:#fff; border:none; border-radius:9px; padding:8px 13px; font-weight:700; cursor:pointer; }
+    pre { margin:0; background:#050810; border:1px solid var(--border); border-radius:10px; padding:10px; font-family:var(--mono); font-size:11.5px; color:#bae6fd; white-space:pre-wrap; word-break:break-all; }
+    @media (max-width:860px) { .kpis, .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h1 style="margin:0;font-size:19px;">QuantumGuard QMS</h1>
+          <span class="pill">QMS Network Testnet 2 · Chain 19480</span>
+          <span class="pill" style="border-color:rgba(167,139,250,0.45);color:#c4b5fd;">Builder Cohort II Prototype</span>
+        </div>
+        <div class="kl" style="margin-top:3px;">Live Post-Quantum EVM Telemetry, ERC-4337 Dual-Signature Policy Guard &amp; QWAP Settlement Readiness on QMS Testnet 2</div>
+      </div>
+      <button class="btn" id="refreshBtn" type="button">Re-Probe QMS Testnet 2 RPC</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Live Chain ID</div><div class="kv" id="kChain">—</div><div class="kl">rpc.testnet.qms.finance</div></div>
+      <div class="kpi"><div class="kl">Latest Block</div><div class="kv" id="kBlock">—</div><div class="kl">Post-Quantum EVM L1</div></div>
+      <div class="kpi"><div class="kl">Gas Price</div><div class="kv" id="kGas">—</div><div class="kl">Live eth_gasPrice</div></div>
+      <div class="kpi"><div class="kl">Live RPC Suite</div><div class="kv" id="kTests">Running...</div><div class="kl">6 / 6 QMS Chain 19480 checks</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:15px;">Live Address &amp; ERC-4337 Post-Quantum Guard Probe</h2>
+        <label class="kl">Inspect QMS Testnet 2 Address
+          <input id="addrInput" value="0xb053551B29c9D233e54d341C8799bF70830b3b15" />
+        </label>
+        <div style="margin:10px 0;"><button class="btn" id="probeAddrBtn" type="button">Query Live Balance, Nonce &amp; Code</button></div>
+        <pre id="addrOut">Probing QMS Testnet 2...</pre>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:15px;">Live Verification Results &amp; 90-Day QMS Roadmap</h2>
+        <pre id="suiteOut">Running live QMS Testnet 2 checks...</pre>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
